@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>出去丸</title>
+<meta name="theme-color" content="#a78bfa">
+<meta name="description" content="出去丸：告诉我你在哪，按离你最近排序好去处，并给出最省钱 / 最快捷的出行方案。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css?v=2.19.5">
+</head>
+<body>
+<div class="app">
+  <div id="greet" class="greet"></div>
+  <header class="topbar">
+    <div class="brand">
+      <button class="avatar-btn" id="avatarBtn" aria-label="更换头像">
+        <img id="avatarImg" src="icons/icon-192.png" alt="头像">
+        <span class="avatar-edit">换</span>
+      </button>
+      <div class="who">
+        <input id="profileName" class="name-input" maxlength="12" placeholder="君の名は" autocomplete="off">
+        <p id="cityLabel">加载中…</p>
+        <p class="tip-line">感谢千枭夜烬打赏武汉市妙手地图x1</p>
+      </div>
+    </div>
+    <button class="ghost-btn" data-view="settings">设置</button>
+  </header>
+  <input type="file" id="avatarFile" accept="image/*" hidden>
+
+  <main id="main">
+    <!-- 附近 -->
+    <section class="view is-active" id="view-near">
+      <div id="citySwitch" class="city-switch"></div>
+      <div class="card origin-card">
+        <div class="row-between">
+          <h2>给我干哪来了？</h2>
+          <button id="btnGps" class="mini-btn">◎ 定位</button>
+        </div>
+        <div class="search-row">
+          <input id="originInput" placeholder="输入你现在在哪里，如：高天原" autocomplete="off">
+          <button id="btnApply" class="primary-btn">出发吧，我的朋友</button>
+        </div>
+        <p class="hint" id="originMeta">还没设置位置</p>
+        <div class="quick" id="quickOrigins"></div>
+      </div>
+
+      <div class="section-title">
+        <h2>只要能到达那个地方</h2>
+        <span class="muted small" id="nearMeta"></span>
+      </div>
+      <div id="placeList" class="place-list"></div>
+    </section>
+
+    <!-- 路线 -->
+    <section class="view" id="view-route">
+      <button class="back-btn" id="btnBack">‹ 返回附近</button>
+      <div id="routeHead"></div>
+      <div id="routeCards"></div>
+    </section>
+
+    <!-- 地图 -->
+    <section class="view" id="view-learn">
+      <div class="card">
+        <h2>GOGOGO出发咯</h2>
+        <p class="muted small">输入城市名，自动找出全城的九木杂物社 / 三福 / KKV，把离它们最近的地铁站设为关键地点。</p>
+        <div class="search-row">
+          <input id="cityInput" placeholder="输入城市，如：武汉" autocomplete="off">
+          <button id="btnUnlockCity" class="primary-btn">解锁</button>
+        </div>
+        <p class="hint" id="unlockMeta">不填城市就直接用你当前所在的城市</p>
+        <div id="unlockProgress"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>王的版图</h2>
+        </div>
+        <div id="cityList"></div>
+      </div>
+
+    </section>
+
+    <!-- 设置 -->
+    <section class="view" id="view-settings" hidden>
+      <div class="card" id="mapSettingsCard">
+        <h2>地图与路线</h2>
+        <label class="field"><span>高德 Web 服务 Key</span>
+          <input id="setAmapKey" placeholder="粘贴后自动保存，不用点按钮" autocomplete="off">
+        </label>
+        <label class="switch-row"><input type="checkbox" id="setUseAmap"> 使用高德实时路线</label>
+        <label class="field"><span>地图底图</span>
+          <select id="setTile">
+            <option value="osm">OpenStreetMap（推荐）</option>
+            <option value="amap">高德瓦片（第三方）</option>
+            <option value="none">纯示意图（省流量）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card" id="keySummaryCard" hidden>
+        <div class="row-between">
+          <span class="muted small">高德 Key 已配置，地址与路线使用真实数据</span>
+          <button class="mini-btn" id="btnEditKey">修改</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>AI 辅助解析</h2>
+        <p class="muted small">支持任意 OpenAI 兼容接口，用来把 Word 内容整理成结构化数据。</p>
+        <label class="field"><span>接口地址</span><input id="setAiBase" placeholder="https://api.openai.com/v1"></label>
+        <label class="field"><span>模型</span><input id="setAiModel" placeholder="gpt-4o-mini / deepseek-chat"></label>
+        <label class="field"><span>API Key</span><input id="setAiKey" type="password" placeholder="sk-..."></label>
+        <div class="row-gap">
+          <button id="btnSaveSettings" class="primary-btn">保存</button>
+          <button id="btnTestAi" class="mini-btn">测试连接</button>
+        </div>
+      </div>
+
+      <div class="card" id="updateCard">
+        <h2>更新</h2>
+        <p class="muted small">填一次更新地址，以后打开 App 就会自动检查并安装新补丁，不用再重装。</p>
+        <label class="field"><span>更新服务器地址</span>
+          <input id="setUpdateBase" placeholder="https://你的用户名.github.io/chuquwan/" autocomplete="off">
+        </label>
+        <div class="row-gap">
+          <button id="btnCheckUpdate" class="mini-btn">检查更新</button>
+          <span class="muted small" id="updateCurVer"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>关于</h2>
+        <p class="muted small">出去丸 v1.2 · 数据只保存在本机，不上传服务器。距离、费用、时间为估算值，实际以官方为准。</p>
+        <button id="btnClearAll" class="danger-btn">清空所有数据</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-view="near" class="is-active"><i>◎</i>附近</button>
+    <button data-view="route"><i>⇢</i>路线</button>
+    <button data-view="learn"><i>＋</i>地图</button>
+    <button data-view="settings" hidden><i>≡</i>设置</button>
+  </nav>
+  <div id="toast" class="toast"></div>
+</div>
+
+<!-- 更新提示 -->
+<div class="sheet-mask" id="updateMask" hidden>
+  <div class="sheet update-sheet">
+    <div class="update-badge">新版本</div>
+    <h2 id="updateTitle">发现更新</h2>
+    <p class="update-body" id="updateBody">这边为您添加了自动解锁妙手地图的功能~在“地图”板块尽情探索吧！</p>
+    <p class="update-ver" id="updateVer"></p>
+    <button class="primary-btn update-ok" id="btnUpdateOk">好耶，去试试</button>
+  </div>
+</div>
+
+<!-- 去商场的步行导航 -->
+<div class="sheet-mask" id="mallSheet" hidden>
+  <div class="sheet" id="mallSheetBody"></div>
+</div>
+
+<script src="js/version.js?v=2.19.5"></script>
+<script src="js/data-demo.js?v=2.19.5"></script>
+<script src="js/data-wuhan.js?v=2.19.5"></script>
+<script src="js/store.js?v=2.19.5"></script>
+<script src="js/config.js?v=2.19.5"></script>
+<script src="js/amap-route.js?v=2.19.5"></script>
+<script src="js/router.js?v=2.19.5"></script>
+<script src="js/parse.js?v=2.19.5"></script>
+<script src="vendor/pako.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/map.js?v=2.19.5"></script>
+<script src="js/ui.js?v=2.19.5"></script>
+</body>
+</html>
