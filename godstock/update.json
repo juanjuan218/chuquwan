@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.1",
-  "apkUrl": "https://gcore.jsdelivr.net/gh/juanjuan218/chuquwan@main/godstock/godstock-v1.2.1.apk",
-  "notes": "1. 打开软件立即扫描，不再出现「等待第一轮扫描」的空档\n2. 盯盘循环加异常保护，任何报错都不会中断自动扫描\n3. 行情源增加备用线路，主线路不通自动切换\n4. 修复已装华安徽赢却提示「未找到」的问题\n5. 通知栏改为静默常驻，只有出现买点才提醒\n6. 远程更新内置默认地址，无需手动填写",
+  "versionCode": 10,
+  "versionName": "1.2.2",
+  "apkUrl": "https://gcore.jsdelivr.net/gh/juanjuan218/chuquwan@main/godstock/godstock-v1.2.2.apk",
+  "notes": "1. 每分钟照常扫描，但不再每分钟发通知，通知栏只保留一条静默的「正在盯盘」\n2. 只有真的出现买点才响铃、震动、弹窗提醒\n3. 修复打开软件时重复扫描两次的问题",
   "params": {
     "monthRisePct": 8.0,
     "monthBodyRatio": 0.55,
