@@ -1,1 +1,15 @@
-
+{
+  "versionCode": 8,
+  "versionName": "1.2.5",
+  "apkUrl": "https://gcore.jsdelivr.net/gh/juanjuan218/chuquwan@main/godstock/godstock-v1.2.5.apk",
+  "notes": "1. 打开软件立即扫描，不再出现“等待第一轮扫描”的空档\n2. 盯盘循环加异常保护，任何错误都不会中断自动扫描\n3. 取数失败会直接显示原因，不再一直等扫描\n4. 修复已装华安徽赢却提示未找到；通知栏保持静默",
+  "params": {
+    "monthRisePct": 8.0,
+    "monthBodyRatio": 0.55,
+    "pullbackMax": 0.66,
+    "maTouchPct": 2.5,
+    "dojiBodyMax": 0.35,
+    "dojiAmpMin": 1.0,
+    "minScore": 70
+  }
+}
