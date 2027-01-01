@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "1.2.3",
-  "apkUrl": "https://gcore.jsdelivr.net/gh/juanjuan218/chuquwan@main/godstock/godstock-v1.2.3.apk",
-  "notes": "1. 全新长线买点规则：60月线上方+月线收阳、周线下坡后拐头止跌、收盘有效站上前高、日线反转十字星/放量走强，五条同时成立才算买点\n2. 新增归一值 LBI（0~100，月线30%+周线25%+突破30%+日线15%），必须 ≥80 才提醒\n3. 不再出现“差不多就提醒”：不满足就显示“不适合购入”，不发任何通知\n4. 全程改为不复权真实成交价",
+  "versionCode": 12,
+  "versionName": "1.2.4",
+  "apkUrl": "https://gcore.jsdelivr.net/gh/juanjuan218/chuquwan@main/godstock/godstock-v1.2.4.apk",
+  "notes": "1. 新增全市场自动扫描：每分钟拉一次全市场排行快照，先按量比/换手初筛出候选，再对候选逐只做五条件完整判定\n2. 命中的股票会自动推荐并通知（不再是只看自选股）\n3. 首页显示本轮扫描概况：扫描多少只、候选多少只、本轮判定多少只、符合条件多少只\n4. 行情源增加多重兜底：东财不通自动切腾讯K线、新浪排行，盯盘不中断",
   "params": {
     "monthMa": 60,
     "weekDropMinPct": 10,
@@ -10,6 +10,9 @@
     "volRatioMin": 1.5,
     "dojiBodyMax": 0.35,
     "dojiAmpMin": 1.0,
-    "lbiMin": 80
+    "lbiMin": 80,
+    "marketPages": 5,
+    "marketVolMin": 1.3,
+    "marketJudgePerRound": 3
   }
 }
