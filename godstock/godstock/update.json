@@ -1,0 +1,15 @@
+{
+  "versionCode": 11,
+  "versionName": "1.2.3",
+  "apkUrl": "https://gcore.jsdelivr.net/gh/juanjuan218/chuquwan@main/godstock/godstock-v1.2.3.apk",
+  "notes": "1. 全新长线买点规则：60月线上方+月线收阳、周线下坡后拐头止跌、收盘有效站上前高、日线反转十字星/放量走强，五条同时成立才算买点\n2. 新增归一值 LBI（0~100，月线30%+周线25%+突破30%+日线15%），必须 ≥80 才提醒\n3. 不再出现“差不多就提醒”：不满足就显示“不适合购入”，不发任何通知\n4. 全程改为不复权真实成交价",
+  "params": {
+    "monthMa": 60,
+    "weekDropMinPct": 10,
+    "breakPctMin": 0.5,
+    "volRatioMin": 1.5,
+    "dojiBodyMax": 0.35,
+    "dojiAmpMin": 1.0,
+    "lbiMin": 80
+  }
+}
